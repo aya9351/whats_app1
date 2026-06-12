@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:whats_app_clone/chat_details_screen.dart'; // استيراد شاشة تفاصيل المحادثة
+import 'package:whats_app_clone/chat_details_screen.dart';
 
 class ChatSummaryWidget extends StatelessWidget {
   const ChatSummaryWidget(
@@ -19,13 +19,13 @@ class ChatSummaryWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        // 🚀 أمر الانتقال لشاشة المحادثة وتمرير البيانات عند الضغط
+    
         Navigator.push(
           context,
           MaterialPageRoute(
             builder: (context) => ChatDetailsScreen(
-              name: name, // تمرير اسم الشخص الديناميكي
-              imagePath: imagePath, // تمرير مسار الصورة الديناميكي
+              name: name,
+              imagePath: imagePath,
             ),
           ),
         );
