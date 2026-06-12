@@ -3,7 +3,7 @@ import 'package:whats_app_clone/chat_summary_widget.dart';
 import 'package:whats_app_clone/custom_search_widget.dart';
 import 'package:whats_app_clone/models/chat_data_model.dart';
 import 'package:whats_app_clone/screens/calls_screen.dart';
-import 'package:whats_app_clone/screens/chat_details_screen.dart';
+import 'chat_details_screen.dart';
 import 'package:whats_app_clone/screens/chats_screen.dart';
 import 'package:whats_app_clone/screens/groups_screen.dart';
 import 'package:whats_app_clone/screens/recents_screen.dart';
@@ -125,25 +125,26 @@ class _WhatsAppHomeState extends State<WhatsAppHome> {
   //   },
   // ];
   int _currentIndex = 3;
-  List<Widget> _pages = [
-    CallsScreen(),
-    GroupsScreen(),
-    RecentsScreen(),
-    ChatsScreen()
+  // ignore: unused_field
+  final List<Widget> _pages = [
+    const CallsScreen(),
+    const GroupsScreen(),
+    const RecentsScreen(),
+    const ChatsScreen()
   ];
+  // ignore: unused_field
   int _mssgCount = 0;
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       routes: {
-        '/test': (context) => TestWidget(),
+        '/test': (context) => const TestWidget(),
       },
       home: Scaffold(
         backgroundColor: Colors.black,
         appBar: AppBar(
-          bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(100),
-              child: CustomSearchWidget()),
+          bottom: const PreferredSize(
+              preferredSize: Size.fromHeight(100), child: CustomSearchWidget()),
           leadingWidth: 100,
           leading: const Padding(
             padding: EdgeInsets.only(left: 16),

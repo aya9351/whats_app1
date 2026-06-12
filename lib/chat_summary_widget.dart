@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:whats_app_clone/chat_details_screen.dart'; // استيراد شاشة تفاصيل المحادثة
 
 class ChatSummaryWidget extends StatelessWidget {
   const ChatSummaryWidget(
@@ -18,13 +19,14 @@ class ChatSummaryWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            showCloseIcon: true,
-            dismissDirection: DismissDirection.endToStart,
-            closeIconColor: Colors.red,
-            content: Text("تم النقر", textAlign: TextAlign.right),
-            backgroundColor: Colors.lightGreen,
+        // 🚀 أمر الانتقال لشاشة المحادثة وتمرير البيانات عند الضغط
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ChatDetailsScreen(
+              name: name, // تمرير اسم الشخص الديناميكي
+              imagePath: imagePath, // تمرير مسار الصورة الديناميكي
+            ),
           ),
         );
       },
@@ -45,11 +47,11 @@ class ChatSummaryWidget extends StatelessWidget {
           textDirection: TextDirection.rtl,
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-             CircleAvatar(
+            CircleAvatar(
               foregroundImage: AssetImage(imagePath),
               radius: 30,
               backgroundColor: Colors.white,
-              child: Icon(
+              child: const Icon(
                 Icons.person,
                 color: Colors.black,
                 size: 30,
@@ -76,36 +78,36 @@ class ChatSummaryWidget extends StatelessWidget {
               ],
             ),
             const Spacer(),
-             Column(
+            Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
                   time,
-                  style: TextStyle(color: Colors.white, fontSize: 12),
+                  style: const TextStyle(color: Colors.white, fontSize: 12),
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 8,
                 ),
-                 Row(
-                children: [
-                  CircleAvatar(
-                    radius: 8,
-                    backgroundColor: Colors.green,
-                    child: Text(
-                      "$mssgCount",
-                      style: const TextStyle(fontSize: 10),
+                Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 8,
+                      backgroundColor: Colors.green,
+                      child: Text(
+                        "$mssgCount",
+                        style: const TextStyle(fontSize: 10),
+                      ),
                     ),
-                  ),
-                   SizedBox(
-                    width: 5,
-                  ),
-                   Icon(
-                    Icons.check,
-                    size: 18,
-                    color: Color.fromARGB(147, 255, 255, 255),
-                  ),
-                ],
-              )
+                    const SizedBox(
+                      width: 5,
+                    ),
+                    const Icon(
+                      Icons.check,
+                      size: 18,
+                      color: Color.fromARGB(147, 255, 255, 255),
+                    ),
+                  ],
+                )
               ],
             ),
           ],
